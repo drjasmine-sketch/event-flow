@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventFlow — Seamless Event Management</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#">Event<span>Flow</span></a>
+  <nav>
+    <button data-view="home">Home</button>
+    <button data-view="events">Events</button>
+    <button data-view="host">Host an Event</button>
+    <button data-view="checkin">Check-in</button>
+  </nav>
+  <button class="primary small" data-view="register">Register</button>
+</header>
+
+<main>
+  <section id="home" class="view active">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">EVENT MANAGEMENT, SIMPLIFIED</p>
+        <h1>Register faster.<br><span>Check in smarter.</span></h1>
+        <p class="lead">EventFlow gives hosts a simple dashboard for registrations and attendance, while attendees get a fast, mobile-friendly ticket and check-in experience.</p>
+        <div class="actions">
+          <button class="primary" data-view="events">Explore events</button>
+          <button class="secondary" data-view="host">Create an event</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="status">● LIVE CHECK-IN</div>
+        <h3>TechCamp Nigeria 2026</h3>
+        <div class="metric-row"><strong>247</strong><span>checked in</span></div>
+        <div class="progress"><i style="width:78%"></i></div>
+        <small>78% of registered attendees</small>
+      </div>
+    </div>
+    <div class="features">
+      <article><b>01</b><h3>Simple registration</h3><p>Attendees register in seconds and receive a unique ticket code.</p></article>
+      <article><b>02</b><h3>Fast check-in</h3><p>Hosts can scan a QR code or enter a ticket code to verify attendance.</p></article>
+      <article><b>03</b><h3>Live attendance</h3><p>Track registrations and check-ins from one clean dashboard.</p></article>
+    </div>
+  </section>
+
+  <section id="events" class="view">
+    <div class="section-head"><div><p class="eyebrow">UPCOMING</p><h2>Find your next event</h2></div><button class="primary" data-view="host">+ New event</button></div>
+    <div id="eventGrid" class="event-grid"></div>
+  </section>
+
+  <section id="register" class="view narrow">
+    <button class="back" data-view="events">← Back to events</button>
+    <div id="registerCard"></div>
+  </section>
+
+  <section id="ticket" class="view narrow">
+    <div id="ticketCard"></div>
+  </section>
+
+  <section id="host" class="view narrow">
+    <p class="eyebrow">HOST CONSOLE</p><h2>Create an event</h2>
+    <form id="eventForm" class="form-card">
+      <label>Event name<input name="name" required placeholder="e.g. TechCamp Nigeria 2026"></label>
+      <div class="two"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" required></label></div>
+      <label>Location<input name="location" required placeholder="Venue or online location"></label>
+      <div class="two"><label>Capacity<input name="capacity" type="number" min="1" value="100" required></label><label>Category<select name="category"><option>Technology</option><option>Business</option><option>Music</option><option>Education</option><option>Community</option></select></label></div>
+      <label>Description<textarea name="description" rows="4" placeholder="Tell attendees what to expect"></textarea></label>
+      <button class="primary" type="submit">Publish event</button>
+    </form>
+    <div id="hostDashboard" class="dashboard"></div>
+  </section>
+
+  <section id="checkin" class="view narrow">
+    <p class="eyebrow">ATTENDANCE</p><h2>Quick check-in</h2>
+    <div class="form-card">
+      <p>Enter the attendee's ticket code. The host can verify and mark the attendee as checked in instantly.</p>
+      <form id="checkinForm" class="inline-form"><input id="ticketInput" required placeholder="Example: EF-8K4M2Q"><button class="primary">Check in</button></form>
+      <div id="checkinResult"></div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 EventFlow · Built for seamless events</footer>
+<script src="app.js"></script>
+</body>
+</html>
